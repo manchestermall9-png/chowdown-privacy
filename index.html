@@ -24,7 +24,10 @@
 
 <p>This policy explains what information the Chowdown POS app handles, where it is kept, and who it is shared with. Chowdown POS is a point-of-sale and kitchen system for food businesses. It is used by business staff, not by the public.</p>
 
-<div class="note"><strong>In short:</strong> everything the app records stays on the business's own device. Chowdown OMS does not run a server for the app, does not receive your data, and the app has no advertising or analytics. Information only leaves the device when the business turns on a feature that needs it, such as SMS notifications or emailed reports.</div>
+<div class="note"><strong>In short:</strong> the app runs entirely on the business's own devices and Wi-Fi network. One device (the main POS device) runs the app's built-in server and stores the data; the business's other phones and screens connect to it over the local Wi-Fi for ordering, the kitchen and the customer display. Chowdown OMS has no cloud or internet server for the app, does not receive your data, and the app has no advertising or analytics. Information only leaves the business's network when the business turns on a feature that needs it, such as SMS notifications or emailed reports.</div>
+
+<h2>How the app works</h2>
+<p>The main POS device runs a small server inside the app. It stores the orders, menu, stock, sales and settings in the app's private storage on that device. Other devices on the same Wi-Fi network (order phones, kitchen screens, the customer display) connect to the main device to show and take orders. This server is only reachable on the business's local network; it is not run or accessed by Chowdown OMS.</p>
 
 <h2>1. Who is responsible</h2>
 <p><strong>Chowdown OMS</strong> develops the app. Contact: <a href="mailto:willowton7@gmail.com">willowton7@gmail.com</a>.</p>
@@ -33,12 +36,12 @@
 <h2>2. Information the app handles</h2>
 <table>
   <tr><th>Information</th><th>Why</th><th>Where it is kept</th></tr>
-  <tr><td>Orders: items, notes, totals, payment method (cash/card), order times</td><td>Running the till, kitchen and display screens; daily sales totals</td><td>On the device</td></tr>
-  <tr><td>Customer mobile numbers (optional, entered by staff)</td><td>Sending an "order ready" SMS and, only if the customer agrees, promotional SMS</td><td>On the device</td></tr>
-  <tr><td>SMS consent status (YES / STOP / pending) and SMS replies</td><td>Respecting customers' choices about promotional messages</td><td>On the device</td></tr>
-  <tr><td>Menu, prices, stock levels, sales history, store name</td><td>Running the business</td><td>On the device</td></tr>
-  <tr><td>Business settings: WinSMS API key, email (SMTP) login for reports, admin PIN</td><td>Connecting to the services the business chooses</td><td>On the device only; never included in backups</td></tr>
-  <tr><td>Device identifier (Android ID)</td><td>Checking the app licence for that device. Staff may send it to Chowdown OMS when buying a licence key.</td><td>On the device</td></tr>
+  <tr><td>Orders: items, notes, totals, payment method (cash/card), order times</td><td>Running the till, kitchen and display screens; daily sales totals</td><td>On the main device; shown on the business's other devices on its Wi-Fi</td></tr>
+  <tr><td>Customer mobile numbers (optional, entered by staff)</td><td>Sending an "order ready" SMS and, only if the customer agrees, promotional SMS</td><td>On the main device</td></tr>
+  <tr><td>SMS consent status (YES / STOP / pending) and SMS replies</td><td>Respecting customers' choices about promotional messages</td><td>On the main device</td></tr>
+  <tr><td>Menu, prices, stock levels, sales history, store name</td><td>Running the business</td><td>On the main device; menu and stock are shown on the business's other devices</td></tr>
+  <tr><td>Business settings: WinSMS API key, email (SMTP) login for reports, admin PIN</td><td>Connecting to the services the business chooses</td><td>On the main device only; never sent to other devices or included in backups</td></tr>
+  <tr><td>Device identifier (Android ID)</td><td>Checking the app licence for the main device. Staff may send it to Chowdown OMS when buying a licence key.</td><td>On the main device</td></tr>
 </table>
 <p>The app does <strong>not</strong> collect location, contacts, photos, microphone or camera data, and does not use advertising IDs, analytics or crash-reporting services. It only requests the Internet and network-state permissions.</p>
 
@@ -47,14 +50,14 @@
   <li><strong>SMS (WinSMS).</strong> If the business turns on SMS, the customer's mobile number and the message text are sent to <a href="https://www.winsms.co.za">WinSMS</a> (South Africa) to deliver the message, and replies (such as YES or STOP) are fetched from WinSMS. WinSMS handles this under its own privacy policy.</li>
   <li><strong>Email reports.</strong> If the business turns on reports, sales and stock summaries are emailed through the email account the business sets up (for example Gmail). Reports do not include customer phone numbers.</li>
   <li><strong>Receipt printing and sharing.</strong> Receipts are passed to the RawBT printing app on the device. If staff choose to share the POS link by WhatsApp, the link is passed to WhatsApp.</li>
-  <li><strong>Other devices on the business's Wi-Fi.</strong> Phones and screens on the same network can show orders, the kitchen view, stock and the customer display. Settings, customer numbers, sales and backups are only available on the main device.</li>
+  <li><strong>The business's other devices on its Wi-Fi.</strong> Order phones, kitchen screens and the customer display connect to the main device's built-in server over the local network. They can show and take orders and see the kitchen view, stock and display. Settings, customer numbers, sales reports and backups are only available on the main device. This traffic stays on the business's local network.</li>
   <li><strong>Backups.</strong> Backups are saved on the device. If staff export a backup (for example to Google Drive), it goes where they choose. Backups include orders, sales and customer numbers, but never passwords, API keys or the admin PIN.</li>
   <li><strong>Licensing.</strong> To buy or renew a licence, staff may email Chowdown OMS the device identifier shown in the app. Chowdown OMS uses it only to issue the key.</li>
 </ul>
 <p>Connections to WinSMS and email servers are encrypted (TLS). Chowdown OMS does not sell personal information or share it for advertising.</p>
 
 <h2>4. How long information is kept</h2>
-<p>Information stays on the device until the business deletes it. Staff can delete customer numbers in the app at any time. The app keeps the 30 most recent automatic backups and deletes older ones. Uninstalling the app or clearing its data removes everything stored by the app, apart from backups the business exported elsewhere.</p>
+<p>Information stays on the main device until the business deletes it. Staff can delete customer numbers in the app at any time. The app keeps the 30 most recent automatic backups and deletes older ones. Uninstalling the app or clearing its data removes everything stored by the app, apart from backups the business exported elsewhere.</p>
 
 <h2>5. Customers' rights and choices</h2>
 <ul>
@@ -64,7 +67,7 @@
 </ul>
 
 <h2>6. Security</h2>
-<p>Data is stored in the app's private storage on the device. Sensitive settings and customer data can only be viewed or changed from the main device, not from other devices on the Wi-Fi. Businesses should protect their devices with a screen lock and keep their admin PIN private.</p>
+<p>Data is stored in the app's private storage on the main device. The built-in server only accepts changes to settings, and only shows customer numbers, sales and backups, to the main device itself; other devices on the Wi-Fi can use only the ordering, kitchen, stock and display features. Businesses should use a password-protected Wi-Fi network for their POS devices. Businesses should protect their devices with a screen lock and keep their admin PIN private.</p>
 
 <h2>7. Children</h2>
 <p>The app is for business use and is not directed at children.</p>
